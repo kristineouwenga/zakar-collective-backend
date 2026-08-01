@@ -76,7 +76,7 @@ const signup = async (req, res) => {
       refreshToken: tokens.refreshToken
     });
   } catch (err) {
-    console.error('Signup error:', err);
+    console.error('SIGNUP ERROR:', err.message, err);
     res.status(500).json({
       error: {
         code: 'SERVER_ERROR',
@@ -142,7 +142,7 @@ const login = async (req, res) => {
       refreshToken: tokens.refreshToken
     });
   } catch (err) {
-    console.error('Login error:', err);
+    console.error('LOGIN ERROR:', err.message, err);
     res.status(500).json({
       error: {
         code: 'SERVER_ERROR',
@@ -188,7 +188,7 @@ const refresh = async (req, res) => {
       refreshToken: refreshToken
     });
   } catch (err) {
-    console.error('Refresh error:', err);
+    console.error('REFRESH ERROR:', err.message, err);
     res.status(500).json({
       error: {
         code: 'SERVER_ERROR',
